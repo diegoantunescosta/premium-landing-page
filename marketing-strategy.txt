@@ -1,0 +1,47 @@
+🚀 ESTRATÉGIA DE VENDA RÁPIDA - TEMPLATE LANDING PAGE
+
+📊 TARGET: $200 USD em 2-3 horas
+
+🎯 CANAIS DE DISTRIBUIÇÃO:
+
+1. ✅ GitHub (FEITO)
+   - Repositório público: https://github.com/diegoantunescosta/premium-landing-page
+   - Descrição atrativa
+   - Link para Gumroad/Stripe
+
+2. 📱 Upwork - OFERECER COMO SERVIÇO
+   - "Professional Landing Page Design - $99-299"
+   - Mencionar template disponível
+   - Target: Pequenas empresas, startups, freelancers
+
+3. 💬 Comunidades Online:
+   - Dev.to (publicar artigo + vender template)
+   - Hashnode (mesmo)
+   - ProductHunt (não pode, precisa de conta)
+   - Reddit: r/webdev, r/webdesign, r/entrepreneur
+   - LinkedIn (seu próprio perfil)
+
+4. 🤖 Automação:
+   - Enviar propostas para 20+ contatos no LinkedIn
+   - DM em telegram/whatsapp com contatos relevantes
+   - Email para contatos antigos
+
+5. 💰 PRICING STRATEGY:
+   - Template Básico: $29
+   - Com Customização Leve: $79
+   - Premium com Stripe Integrado: $99-199
+   - Custom Full: $299-499
+
+📈 OBJETIVO: 
+- 7 vendas x $29 = $203 ✅
+- OU 2 vendas x $99 + 1 x $29 = $227 ✅
+- OU 1 venda x $199 + 1 x $29 = $228 ✅
+
+⏰ TEMPO: Máximo 3 horas
+
+🔥 AÇÃO IMEDIATA:
+1. Dev.to - Publicar artigo "Como criar Landing Page Profissional"
+2. LinkedIn - Postar oferecendo customização
+3. Email - Enviar para contatos
+4. Upwork - Publicar como gig/job
+5. Reddit - Cross-post em 3 comunidades

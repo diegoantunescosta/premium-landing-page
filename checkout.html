@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Premium - Compre Agora</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .checkout-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .price-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .description {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin: 1.5rem 0;
+            padding: 0;
+        }
+        
+        .features-list li {
+            padding: 0.75rem 0;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .features-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        form {
+            display: none;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input[type="email"],
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="email"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        #card-element {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+        }
+        
+        .payment-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .payment-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: #d4edda;
+            border-radius: 10px;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        
+        .error-message {
+            display: none;
+            padding: 1rem;
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+            border-radius: 5px;
+            color: #721c24;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-button-simple {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-button-simple:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-container">
+        <h1>🎯 Landing Page Premium</h1>
+        
+        <div id="success-message" class="success-message">
+            <h2>✅ Pagamento Realizado!</h2>
+            <p>Obrigado pela compra! Você receberá o template por email em instantes.</p>
+        </div>
+        
+        <div id="error-message" class="error-message"></div>
+        
+        <div id="payment-form" class="payment-form">
+            <div class="price-section">
+                <div class="price">$99 USD</div>
+                <div class="description">Template Premium com Customização</div>
+            </div>
+            
+            <ul class="features-list">
+                <li>Template HTML/CSS/JS completo</li>
+                <li>Design profissional e responsivo</li>
+                <li>Fácil de customizar</li>
+                <li>Suporte por email</li>
+                <li>Atualização gratuita por 1 ano</li>
+            </ul>
+            
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Nome</label>
+                    <input type="text" id="name" placeholder="Seu Nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Dados do Cartão</label>
+                    <div id="card-element"></div>
+                </div>
+                
+                <button type="submit" class="payment-button" id="submit-button">
+                    Comprar Agora - $99 USD
+                </button>
+            </form>
+            
+            <p style="text-align: center; color: #999; font-size: 0.85rem; margin-top: 1rem;">
+                Pagamento seguro via Stripe. Sem dados salvo.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // IMPORTANTE: Usar PublishableKey real do Stripe
+        const stripe = Stripe('pk_test_YOUR_STRIPE_KEY_HERE'); // Substituir por chave real!
+        const elements = stripe.elements();
+        const cardElement = elements.create('card');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            cardElement.mount('#card-element');
+        });
+        
+        document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitButton = document.getElementById('submit-button');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Processando...';
+            
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('name').value;
+            
+            try {
+                // Criar token de cartão
+                const { token } = await stripe.createToken(cardElement);
+                
+                if (token) {
+                    // Aqui você faria uma chamada ao seu servidor para criar a cobrança
+                    // Por enquanto, mostrar sucesso (em produção, integrar com backend real)
+                    document.getElementById('payment-form').style.display = 'none';
+                    document.getElementById('success-message').style.display = 'block';
+                    
+                    // Log para verificação
+                    console.log('Pagamento iniciado:', { email, name, token: token.id });
+                } else {
+                    throw new Error('Erro ao criar token do cartão');
+                }
+            } catch (error) {
+                document.getElementById('error-message').textContent = error.message;
+                document.getElementById('error-message').style.display = 'block';
+                submitButton.disabled = false;
+                submitButton.textContent = 'Comprar Agora - $99 USD';
+            }
+        });
+    </script>
+</body>
+</html>
